@@ -1,0 +1,15 @@
+import duckdb
+
+con = duckdb.connect("database/vendas.db")
+
+resultado = con.execute("""
+SELECT
+    product,
+    ROUND(SUM(revenue), 2) AS faturamento
+FROM vendas
+GROUP BY product
+ORDER BY faturamento DESC
+LIMIT 10
+""").fetchdf()
+
+print(resultado)
